@@ -6,15 +6,7 @@ button.addEventListener("click", function() {
         behavior: "smooth"
     });
 });
-const heading = document.getElementById("mainHeading");
 
-heading.textContent = "Welcome! Thanks for visiting.";
-heading.style.setProperty("color", "cyan", "important");
-const colorBtn = document.getElementById("colorBtn");
-
-colorBtn.addEventListener("click", function() {
-    heading.style.color = "hotpink";
-});
 const extraText = document.getElementById("extraText");
 const readMoreBtn = document.getElementById("readMoreBtn");
 

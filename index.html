@@ -12,44 +12,51 @@
 </head>
 
 <body>
-     <h2 class="logo">My Portfolio</h2>
+<nav class="main-nav">
 
-    <nav>
-       
-        <ul>
+    <h2 class="logo">My Portfolio</h2>
+
+    <ul>
         <li><a href="#home">&bull;Home</a></li>
         <li><a href="#about">&bull;About</a></li>
         <li><a href="#education">&bull;Education</a></li>
         <li><a href="#skills">&bull;Skills</a></li>
         <li><a href="#projects">&bull;Projects</a></li>
         <li><a href="#contact">&bull;Contact</a></li>
-      
-        </ul>
-    </nav>
-        <section class="home">
-             <section id="home">
-        <img src="profile.jpeg" alt="My Profile Picture" class="profile-img">   
-    
-    <h1 id="mainHeading">Welcome to My Portfolio</h1>
-    <button id="colorBtn">Change Heading Color</button>
-    <!-- Your existing Home content -->
-        </section>
+    </ul>
 
+</nav>
+<!-- Home Section -->
+<section id="home" class="home">
 
-        <h1>Hello, I'm Your Teja</h1>
+    <div class="home-container">
 
-        <h2>Aspiring Web Developer</h2>
+        <div class="home-text">
+            <h1>Hello, I'm Your Teja</h1>
 
+            <h2>Aspiring Web Developer</h2>
 
-        <p id="typingText"></p>
-            Welcome to my personal portfolio.
-            I am learning web development and building
-            creative things with code.
-        </p>
+            <p id="typingText"></p>
 
-        <button id="exploreBtn">Explore My Works</button>
+            <p>
+                Welcome to my personal portfolio.
+                I am learning web development and building
+                creative things with code.
+            </p>
 
-    </section>
+            <button id="exploreBtn">Explore My Works</button>
+        </div>
+
+        <div class="home-image">
+            <img src="profile.jpeg"
+                 alt="My Profile Picture"
+                 class="profile-img">
+        </div>
+
+    </div>
+
+</section>
+
 
 <!-- About Section -->
 <section id="about" class="about">
@@ -145,12 +152,14 @@
             <p>Another exciting idea in development.</p>
             <span>Coming Soon</span>
         </div>
+        <div id="backend-projects"></div>
 
     </div>
 
 </section>
 
 <!-- Contact Section -->
+
 <section id="contact" class="contact">
 
     <h1>Contact Me</h1>
@@ -160,9 +169,39 @@
         Feel free to reach out!
     </p>
 
-    <a href="mailto:kandulathathwik2007@gmail.com" class="contact-button">
-        Send Me an Email
-    </a>
+    <form id="contact-form">
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Your Email"
+            required
+        >
+
+        <textarea
+            id="message"
+            name="message"
+            placeholder="Your Message"
+            required
+        ></textarea>
+
+        <button type="submit" class="contact-button">
+            Send Message
+        </button>
+
+        <p id="form-status"></p>
+
+    </form>
+
 </section>
 
     
@@ -179,5 +218,40 @@
 
 
 <script src="script.js"></script>
+<script>
+    const contactForm = document.getElementById("contact-form");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    fetch("http://localhost:3000/api/contact", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("form-status").textContent = data.message;
+        contactForm.reset();
+    })
+    .catch(error => {
+        document.getElementById("form-status").textContent =
+            "Unable to send message. Please try again.";
+        console.log(error);
+    });
+
+});
+</script>
 </body>
 </html>
