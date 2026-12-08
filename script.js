@@ -55,3 +55,46 @@ function typeEffect() {
 }
 
 typeEffect();
+
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    formStatus.textContent = "Sending...";
+
+    try {
+        const response = await fetch(
+            "https://portfolio-backend-a7w3.onrender.com/api/contact",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Something went wrong.");
+        }
+
+        formStatus.textContent = result.message || "Message sent successfully!";
+        contactForm.reset();
+
+    } catch (error) {
+        formStatus.textContent = "Failed to send message. Please try again.";
+        console.error(error);
+    }
+});

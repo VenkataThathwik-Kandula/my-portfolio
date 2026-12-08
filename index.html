@@ -218,40 +218,6 @@
 
 
 <script src="script.js"></script>
-<script>
-    const contactForm = document.getElementById("contact-form");
 
-contactForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
-
-    fetch("http://localhost:3000/api/contact", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            name: name,
-            email: email,
-            message: message
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        document.getElementById("form-status").textContent = data.message;
-        contactForm.reset();
-    })
-    .catch(error => {
-        document.getElementById("form-status").textContent =
-            "Unable to send message. Please try again.";
-        console.log(error);
-    });
-
-});
-</script>
 </body>
 </html>
